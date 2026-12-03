@@ -23,7 +23,7 @@ ACTIONS RESTANTES : …
 | **4** | Site public + CMS | CRUD CMS, permissions, publication/preview, metadata, redirections, LP→lead | GATE 4 |
 | **5** | ATS + vivier | Formulaire candidat, parsing CV, fiche, tags, recherche full-text, pipeline, sécurité upload | GATE 5 |
 | **6** | Offres & candidatures | CRUD offres, JobPosting, expiration, candidature+upload, suivi, E2E | GATE 6 |
-| **7** | Contenus, outils & acquisition | Blog/guides, 4 outils (Team Planner, Salary Benchmark, Cost of Vacancy, Cost of Recruitment) | GATE 7 |
+| **7** | Contenus, outils & acquisition | Blog/guides, outil Benchmark salaire (XOF) | GATE 7 |
 | **8** | Tracking & data | GA4/GTM/GSC/UTM, événements, dataLayer, tests de déclenchement | GATE 8 |
 | **9** | Sécurité | Auth robuste, RBAC, uploads, injections, rate limit, RGPD, audit trail, dépendances | GATE 9 |
 | **10** | Performance & qualité | Core Web Vitals, N+1, index, cache, load tests, gros volumes | GATE 10 |
