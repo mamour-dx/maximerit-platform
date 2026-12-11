@@ -291,14 +291,39 @@ export function FormCard({ title, intro, icon = "file", id, children }: { title:
 }
 
 /** Corps de texte long (articles, pages CMS) : paragraphes séparés par une ligne vide. */
+/** Texte long : paragraphes séparés par une ligne vide ; lignes « • » = liste ; « **…** » = phrase d'accroche en gras. */
 export function Prose({ text, className = "" }: { text?: string | null; className?: string }) {
-  const paragraphs = String(text ?? "").split(/\n{2,}/).filter(Boolean);
-  if (!paragraphs.length) return null;
+  const blocks = String(text ?? "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  if (!blocks.length) return null;
   return (
     <div className={`grid gap-5 text-[1.0625rem] leading-[1.8] text-foreground/85 ${className}`}>
-      {paragraphs.map((p, i) => (
-        <p key={i} className="whitespace-pre-line">{p}</p>
-      ))}
+      {blocks.map((block, i) => {
+        const lines = block.split("\n");
+        const lead: string[] = [];
+        const items: string[] = [];
+        for (const line of lines) {
+          if (line.startsWith("• ")) items.push(line.slice(2));
+          else if (items.length) items[items.length - 1] += ` ${line}`;
+          else lead.push(line);
+        }
+        const text = lead.join(" ");
+        const bold = text.startsWith("**") && text.endsWith("**");
+        return (
+          <div key={i} className="grid gap-3">
+            {text ? <p className={bold ? "font-semibold text-foreground" : ""}>{bold ? text.slice(2, -2) : text}</p> : null}
+            {items.length ? (
+              <ul className="grid gap-2">
+                {items.map((it) => (
+                  <li key={it} className="flex gap-3">
+                    <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        );
+      })}
     </div>
   );
 }

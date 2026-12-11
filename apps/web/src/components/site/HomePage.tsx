@@ -74,10 +74,7 @@ const COPY = {
     toolsTitle: "Outils gratuits",
     toolsIntro: "Des repères concrets pour vos décisions de recrutement — résultats indicatifs, méthodologie transparente.",
     tools: [
-      ["calculator", "Coût d'un poste vacant", "cout-vacance"],
-      ["chart", "Coût d'un recrutement", "cout-recrutement"],
       ["target", "Benchmark salaire", "benchmark-salaire"],
-      ["users", "Mining Team Planner", "mining-team-planner"],
     ],
     finalTitle: "Un besoin de recrutement ?",
     finalBody: "Recevez une première short-list qualifiée, rapidement.",
@@ -143,10 +140,7 @@ const COPY = {
     toolsTitle: "Free tools",
     toolsIntro: "Concrete benchmarks for your hiring decisions — indicative results, transparent methodology.",
     tools: [
-      ["calculator", "Cost of a vacancy", "cout-vacance"],
-      ["chart", "Cost of a hire", "cout-recrutement"],
       ["target", "Salary benchmark", "benchmark-salaire"],
-      ["users", "Mining Team Planner", "mining-team-planner"],
     ],
     finalTitle: "A hiring need?",
     finalBody: "Get a qualified short-list, fast.",

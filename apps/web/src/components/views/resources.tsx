@@ -5,6 +5,12 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ArrowLink, ChipList, CtaBand, FormCard, InfoCard, LinkCard, Page, PageHero, Prose, Section, SectionHeading } from "@/components/site/PageKit";
 import { localePath, type Locale } from "@/lib/i18n";
 import { TOOLS, type ToolSlug } from "@/lib/tools";
+import type { Fx } from "@/lib/fx";
+
+const GENERIC_CTA = {
+  fr: { title: "Parlons de votre besoin", body: "Décrivez-nous votre projet : nous revenons vers vous rapidement avec une proposition adaptée.", cta: "Nous contacter" },
+  en: { title: "Let's talk about your needs", body: "Tell us about your project: we will come back quickly with a tailored proposal.", cta: "Contact us" },
+} as const;
 
 // Ressources (FR/EN) : blog, guides / études / baromètres, outils gratuits, landing pages CMS.
 // Les routes chargent les données (Payload) ; ces vues ne font que la mise en page.
@@ -50,10 +56,7 @@ export type ResourceType = keyof typeof RESOURCE_TYPES;
 export const isResourceType = (t: string): t is ResourceType => t in RESOURCE_TYPES;
 
 const TOOL_ICONS: Record<ToolSlug, IconName> = {
-  "cout-recrutement": "chart",
-  "cout-vacance": "calculator",
   "benchmark-salaire": "target",
-  "mining-team-planner": "users",
 };
 
 const C = {
@@ -72,11 +75,10 @@ const C = {
     gatedIntro: (t: string) => `Accédez à « ${t} » — nous vous l'envoyons par email.`,
     gatedCta: "Recevoir le contenu",
     freeTool: "Outil gratuit",
-    toolIntro: "Résultat indicatif. Pour une analyse complète adaptée à votre contexte, échangeons.",
-    toolLeadTitle: "Recevoir l'analyse complète",
+    toolIntro: "Résultat indicatif. Pour une estimation complète adaptée à votre contexte, échangeons.",
+    toolLeadTitle: "Recevoir une estimation complète",
     toolLeadIntro: "Un consultant Maximerit vous transmet une estimation détaillée.",
-    toolLeadCta: "Recevoir l'analyse complète",
-    otherTools: "Autres outils gratuits",
+    toolLeadCta: "Recevoir une estimation complète",
     tools: "Outils",
     lpProblem: "Le problème",
     lpProfiles: "Profils recherchés",
@@ -101,11 +103,10 @@ const C = {
     gatedIntro: (t: string) => `Access “${t}” — we'll send it to you by email.`,
     gatedCta: "Get the content",
     freeTool: "Free tool",
-    toolIntro: "Indicative result. For a full analysis tailored to your context, let's talk.",
-    toolLeadTitle: "Get the full analysis",
+    toolIntro: "Indicative result. For a full estimate tailored to your context, let's talk.",
+    toolLeadTitle: "Get a full estimate",
     toolLeadIntro: "A Maximerit consultant will send you a detailed estimate.",
-    toolLeadCta: "Get the full analysis",
-    otherTools: "Other free tools",
+    toolLeadCta: "Get a full estimate",
     tools: "Tools",
     lpProblem: "The problem",
     lpProfiles: "Profiles we recruit",
@@ -178,7 +179,7 @@ export function BlogListPage({ lang, articles }: { lang: Locale; articles: Artic
           </ul>
         )}
       </Section>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={GENERIC_CTA[lang].title} body={GENERIC_CTA[lang].body} primary={{ label: GENERIC_CTA[lang].cta, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
@@ -216,7 +217,7 @@ export function ArticlePage({ lang, article: a }: { lang: Locale; article: Artic
           </aside>
         ) : null}
       </div>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={GENERIC_CTA[lang].title} body={GENERIC_CTA[lang].body} primary={{ label: GENERIC_CTA[lang].cta, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
@@ -244,7 +245,7 @@ export function ResourceListPage({ lang, type, items }: { lang: Locale; type: Re
           </ul>
         )}
       </Section>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={GENERIC_CTA[lang].title} body={GENERIC_CTA[lang].body} primary={{ label: GENERIC_CTA[lang].cta, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
@@ -270,12 +271,12 @@ export function ResourcePage({ lang, type, resource: r, slug }: { lang: Locale; 
           <Prose text={r.content} />
         )}
       </Section>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={GENERIC_CTA[lang].title} body={GENERIC_CTA[lang].body} primary={{ label: GENERIC_CTA[lang].cta, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
 
-export function ToolPage({ lang, tool }: { lang: Locale; tool: ToolSlug }) {
+export function ToolPage({ lang, tool, fx }: { lang: Locale; tool: ToolSlug; fx?: Fx }) {
   const t = C[lang];
   const title = lang === "en" ? TOOLS[tool].titleEn : TOOLS[tool].title;
   return (
@@ -289,23 +290,13 @@ export function ToolPage({ lang, tool }: { lang: Locale; tool: ToolSlug }) {
             <span className="icon-chip"><Icon name={TOOL_ICONS[tool]} /></span>
             <h2 className="mt-4 font-display text-2xl font-bold">{title}</h2>
             <div className="mt-6">
-              <ToolCalculator tool={tool} lang={lang} />
+              <ToolCalculator tool={tool} lang={lang} fx={fx} />
             </div>
           </div>
           <FormCard icon="mail" title={t.toolLeadTitle} intro={t.toolLeadIntro}>
             {lang === "en" ? <LeadForm source={`tool:${tool}`} lang="en" ctaLabel={t.toolLeadCta} /> : <LeadForm source={`tool:${tool}`} ctaLabel={t.toolLeadCta} />}
           </FormCard>
         </div>
-      </Section>
-      <Section tone="surface">
-        <SectionHeading title={t.otherTools} />
-        <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-          {(Object.keys(TOOLS) as ToolSlug[]).filter((k) => k !== tool).map((k) => (
-            <li key={k}>
-              <LinkCard href={localePath(lang, `/ressources/outils/${k}/`)} icon={TOOL_ICONS[k]} title={lang === "en" ? TOOLS[k].titleEn : TOOLS[k].title} />
-            </li>
-          ))}
-        </ul>
       </Section>
     </Page>
   );

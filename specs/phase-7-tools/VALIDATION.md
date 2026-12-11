@@ -4,7 +4,7 @@
 Contenus & outils d'acquisition. Sous-phase **7a** : les 4 outils gratuits.
 
 ## Fonctionnalités livrées (7a)
-- Moteur pur `tools.ts` : coût de vacance, coût de recrutement, benchmark salaire, Mining Team Planner
+- Moteur pur `tools.ts` : benchmark salaire (les autres outils ont été retirés)
   (résultats indicatifs + méthodologie explicite, validation des entrées).
 - 4 pages `/ressources/outils/<slug>/` (SSG) avec calculateur interactif + formulaire lead (`source=tool:<slug>`).
 

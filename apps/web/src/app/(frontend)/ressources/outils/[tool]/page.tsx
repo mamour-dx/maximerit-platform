@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { TOOLS, type ToolSlug } from "@/lib/tools";
 import { hreflang } from "@/lib/i18n";
 import { ToolPage } from "@/components/views/resources";
+import { getFx } from "@/lib/fx";
+
+export const revalidate = 86400; // le taux USD est rafraîchi au plus une fois par jour
 
 type Args = { params: Promise<{ tool: string }> };
 
@@ -20,5 +23,5 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 export default async function ToolPageRoute({ params }: Args) {
   const { tool } = await params;
   if (!(tool in TOOLS)) notFound();
-  return <ToolPage lang="fr" tool={tool as ToolSlug} />;
+  return <ToolPage lang="fr" tool={tool as ToolSlug} fx={await getFx()} />;
 }

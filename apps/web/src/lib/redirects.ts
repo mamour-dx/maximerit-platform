@@ -5,7 +5,14 @@ export interface RedirectEntry {
   status: number; // 301 | 410
 }
 
-const MAP = redirects as Record<string, RedirectEntry>;
+// Outils gratuits retirés : 301 vers le Benchmark salaire (FR et EN).
+const REMOVED_TOOLS: Record<string, RedirectEntry> = Object.fromEntries(
+  ["cout-vacance", "cout-recrutement", "mining-team-planner"].flatMap((slug) => [
+    [`/ressources/outils/${slug}/`, { to: "/ressources/outils/benchmark-salaire/", status: 301 }],
+    [`/en/ressources/outils/${slug}/`, { to: "/en/ressources/outils/benchmark-salaire/", status: 301 }],
+  ]),
+);
+const MAP = { ...(redirects as Record<string, RedirectEntry>), ...REMOVED_TOOLS };
 
 function withTrailingSlash(p: string): string {
   if (p.length > 1 && !p.endsWith("/")) return `${p}/`;

@@ -112,10 +112,7 @@ for (const [slug, title] of RESSOURCES)
 
 // Outils gratuits (acquisition B2B) — sous /ressources/outils/
 const OUTILS = [
-  ['cout-recrutement', 'Calculateur coût d’un recrutement'],
-  ['cout-employeur', 'Calculateur coût employeur (Cost of Vacancy)'],
   ['benchmark-salaire', 'Benchmark salaire'],
-  ['mining-team-planner', 'Mining Team Planner'],
 ];
 for (const [slug, title] of OUTILS)
   add({ path: `/ressources/outils/${slug}/`, type: 'tool', title, hrefGroup: `outil-${slug}`, parent: '/ressources/outils/', seoLevel: 3 });

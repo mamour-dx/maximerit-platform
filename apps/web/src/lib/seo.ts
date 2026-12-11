@@ -28,10 +28,7 @@ export const STATIC_INDEXABLE = [
   "/candidats/rejoindre-le-vivier/",
   "/candidats/conseils-carriere/",
   "/ressources/blog/",
-  "/ressources/outils/cout-vacance/",
-  "/ressources/outils/cout-recrutement/",
   "/ressources/outils/benchmark-salaire/",
-  "/ressources/outils/mining-team-planner/",
   // Volet anglais (i18n + silo Mining mirroré sous /en)
   "/en/",
   "/en/qui-nous-sommes/",

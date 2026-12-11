@@ -1034,46 +1034,10 @@
     "inNav": false,
     "parent": "/ressources/outils/",
     "singleLocale": false,
-    "path": "/ressources/outils/cout-recrutement/",
-    "type": "tool",
-    "title": "Calculateur coût d’un recrutement",
-    "hrefGroup": "outil-cout-recrutement",
-    "seoLevel": 3
-  },
-  {
-    "locale": "fr",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/ressources/outils/",
-    "singleLocale": false,
-    "path": "/ressources/outils/cout-employeur/",
-    "type": "tool",
-    "title": "Calculateur coût employeur (Cost of Vacancy)",
-    "hrefGroup": "outil-cout-employeur",
-    "seoLevel": 3
-  },
-  {
-    "locale": "fr",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/ressources/outils/",
-    "singleLocale": false,
     "path": "/ressources/outils/benchmark-salaire/",
     "type": "tool",
     "title": "Benchmark salaire",
     "hrefGroup": "outil-benchmark-salaire",
-    "seoLevel": 3
-  },
-  {
-    "locale": "fr",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/ressources/outils/",
-    "singleLocale": false,
-    "path": "/ressources/outils/mining-team-planner/",
-    "type": "tool",
-    "title": "Mining Team Planner",
-    "hrefGroup": "outil-mining-team-planner",
     "seoLevel": 3
   },
   {
@@ -2254,46 +2218,10 @@
     "inNav": false,
     "parent": "/en/ressources/outils/",
     "singleLocale": false,
-    "path": "/en/ressources/outils/cout-recrutement/",
-    "type": "tool",
-    "title": "Calculateur coût d’un recrutement",
-    "hrefGroup": "outil-cout-recrutement",
-    "seoLevel": 3
-  },
-  {
-    "locale": "en",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/en/ressources/outils/",
-    "singleLocale": false,
-    "path": "/en/ressources/outils/cout-employeur/",
-    "type": "tool",
-    "title": "Calculateur coût employeur (Cost of Vacancy)",
-    "hrefGroup": "outil-cout-employeur",
-    "seoLevel": 3
-  },
-  {
-    "locale": "en",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/en/ressources/outils/",
-    "singleLocale": false,
     "path": "/en/ressources/outils/benchmark-salaire/",
     "type": "tool",
     "title": "Benchmark salaire",
     "hrefGroup": "outil-benchmark-salaire",
-    "seoLevel": 3
-  },
-  {
-    "locale": "en",
-    "indexable": true,
-    "inNav": false,
-    "parent": "/en/ressources/outils/",
-    "singleLocale": false,
-    "path": "/en/ressources/outils/mining-team-planner/",
-    "type": "tool",
-    "title": "Mining Team Planner",
-    "hrefGroup": "outil-mining-team-planner",
     "seoLevel": 3
   },
   {

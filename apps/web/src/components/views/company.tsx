@@ -70,8 +70,6 @@ const C = {
     offersIntro: "Des missions ciblées, menées par nos experts et adaptées à votre contexte.",
     weHandle: "Ce que nous prenons en charge",
     otherOffers: "Autres prestations",
-    miningCalloutTitle: "Recrutement minier",
-    miningCalloutBody: "Notre verticale prioritaire : géologie, exploitation, finance et leadership pour les opérations minières.",
     miningCalloutCta: "Découvrir la verticale Mining",
     sectors: "Secteurs",
     sectorsTitle: "Secteurs couverts",
@@ -136,8 +134,6 @@ const C = {
     offersIntro: "Targeted assignments, led by our experts and adapted to your context.",
     weHandle: "What we take care of",
     otherOffers: "Other services in this area",
-    miningCalloutTitle: "Mining recruitment",
-    miningCalloutBody: "Our priority vertical: geology, operations, finance and leadership for mining operations.",
     miningCalloutCta: "Explore the Mining vertical",
     sectors: "Sectors",
     sectorsTitle: "Sectors we cover",
@@ -193,10 +189,48 @@ const C = {
 const PILLAR_ICONS: IconName[] = ["target", "mapPin", "users", "clock"];
 const APPROACH_ICONS: IconName[] = ["book", "compass", "shield"];
 
-function HireActions({ lang }: { lang: Locale }) {
+type ServiceCta = { hero: string; title: string; body: string };
+/** CTA propres à chaque pôle : libellé du bouton d'en-tête + bandeau de fin de page. */
+const SERVICE_CTA: Record<string, { fr: ServiceCta; en: ServiceCta }> = {
+  recrutement: {
+    fr: { hero: "Confier un recrutement", title: "Un besoin de recrutement ?", body: "Recevez une première short-list qualifiée, rapidement." },
+    en: { hero: "Hire with us", title: "A hiring need?", body: "Get a qualified short-list, fast." },
+  },
+  "executive-search": {
+    fr: { hero: "Lancer une recherche de cadre", title: "Un poste de direction à pourvoir ?", body: "Nous menons la recherche en toute confidentialité et vous présentons les profils les plus pertinents." },
+    en: { hero: "Start an executive search", title: "A senior role to fill?", body: "We run the search in full confidence and present you with the most relevant profiles." },
+  },
+  interim: {
+    fr: { hero: "Demander un renfort", title: "Besoin d'un renfort rapidement ?", body: "Remplacement urgent, surcroît d'activité ou mission ponctuelle : parlons de votre besoin." },
+    en: { hero: "Request extra staff", title: "Need extra hands quickly?", body: "Urgent cover, a busy period or a one-off assignment: tell us what you need." },
+  },
+  "externalisation-rh-paie": {
+    fr: { hero: "Externaliser ma paie et mes RH", title: "Prêt à déléguer votre paie et vos RH ?", body: "Parlez-nous de votre structure : nous vous proposons une prestation adaptée, fiable et confidentielle." },
+    en: { hero: "Outsource my payroll & HR", title: "Ready to delegate payroll and HR?", body: "Tell us about your organisation: we will propose a reliable, confidential service that fits." },
+  },
+  "finance-performance": {
+    fr: { hero: "Parler à un expert finance", title: "Un projet finance ou de pilotage ?", body: "Échangeons sur vos enjeux : conseil, contrôle de gestion, inventaire des immobilisations, formation." },
+    en: { hero: "Talk to a finance expert", title: "A finance or performance project?", body: "Let's discuss your needs: advisory, management control, fixed-asset inventory, training." },
+  },
+  "qhse-esg": {
+    fr: { hero: "Structurer ma démarche QHSE", title: "Un besoin QHSE ou ESG ?", body: "Politique QHSE, certification, étude d'impact, stratégie ESG : nos experts vous accompagnent." },
+    en: { hero: "Structure my QHSE approach", title: "A QHSE or ESG need?", body: "QHSE policy, certification, impact assessment, ESG strategy: our experts will support you." },
+  },
+  formation: {
+    fr: { hero: "Demander un plan de formation", title: "Un besoin de formation ?", body: "Nous définissons avec vous vos besoins et construisons un plan de formation sur mesure." },
+    en: { hero: "Request a training plan", title: "A training need?", body: "We define your needs with you and build a tailored training plan." },
+  },
+};
+const GENERIC_CTA = {
+  fr: { hero: "Nous contacter", title: "Parlons de votre besoin", body: "Décrivez-nous votre projet : nous revenons vers vous rapidement avec une proposition adaptée." },
+  en: { hero: "Contact us", title: "Let's talk about your needs", body: "Tell us about your project: we will come back quickly with a tailored proposal." },
+} as const;
+const serviceCta = (slug: string, lang: Locale): ServiceCta => (SERVICE_CTA[slug]?.[lang] ?? GENERIC_CTA[lang]);
+
+function HireActions({ lang, label }: { lang: Locale; label?: string }) {
   return (
     <Link href={localePath(lang, "/contact/")} className="btn btn-primary">
-      {C[lang].hire} <Icon name="arrowRight" size={18} />
+      {label ?? C[lang].hire} <Icon name="arrowRight" size={18} />
     </Link>
   );
 }
@@ -205,7 +239,7 @@ export function ServicesHub({ lang }: { lang: Locale }) {
   const t = C[lang];
   return (
     <Page lang={lang}>
-      <PageHero lang={lang} eyebrow={t.servicesEyebrow} title={t.servicesTitle} intro={t.servicesIntro} actions={<HireActions lang={lang} />} />
+      <PageHero lang={lang} eyebrow={t.servicesEyebrow} title={t.servicesTitle} intro={t.servicesIntro} actions={<HireActions lang={lang} label={GENERIC_CTA[lang].hero} />} />
       <Section>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => {
@@ -218,7 +252,7 @@ export function ServicesHub({ lang }: { lang: Locale }) {
           })}
         </ul>
       </Section>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={GENERIC_CTA[lang].title} body={GENERIC_CTA[lang].body} primary={{ label: GENERIC_CTA[lang].hero, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
@@ -226,14 +260,16 @@ export function ServicesHub({ lang }: { lang: Locale }) {
 export function ServicePage({ service, lang }: { service: ServiceContent; lang: Locale }) {
   const t = C[lang];
   const c = svc(service, lang);
+  const cta = serviceCta(service.slug, lang);
   return (
     <Page lang={lang}>
       <PageHero
         lang={lang}
+        compact
         crumbs={[{ label: t.employers, href: localePath(lang, "/entreprises/") }, { label: c.title }]}
         title={c.title}
         intro={c.intro}
-        actions={<HireActions lang={lang} />}
+        actions={<HireActions lang={lang} label={cta.hero} />}
         aside={
           <div className="card p-6 sm:p-8">
             <span className="icon-chip"><Icon name={SERVICE_ICONS[service.slug] ?? "briefcase"} /></span>
@@ -242,20 +278,8 @@ export function ServicePage({ service, lang }: { service: ServiceContent; lang: 
           </div>
         }
       />
-      {service.slug === "recrutement" ? (
-        <Section narrow>
-          <div className="card flex flex-col gap-6 border-brand/40 p-6 sm:flex-row sm:items-center sm:p-8">
-            <span className="icon-chip h-14 w-14"><Icon name="pickaxe" size={26} /></span>
-            <div className="flex-1">
-              <h2 className="text-xl font-semibold">{t.miningCalloutTitle}</h2>
-              <p className="mt-1 text-sm text-muted">{t.miningCalloutBody}</p>
-            </div>
-            <Link href={localePath(lang, "/mines/")} className="btn btn-outline">{t.miningCalloutCta}</Link>
-          </div>
-        </Section>
-      ) : null}
-      {(SERVICE_DETAILS[service.slug]?.[lang] ?? []).map((d) => (
-        <Section key={d.title} narrow>
+      {(SERVICE_DETAILS[service.slug]?.[lang] ?? []).map((d, i) => (
+        <Section key={d.title} narrow className={i === 0 ? "!pt-10 sm:!pt-12" : ""}>
           <h2 className="section-title">{d.title}</h2>
           <Prose text={d.body} className="mt-6" />
           {d.items ? <CheckList items={d.items} className="mt-6" /> : null}
@@ -289,7 +313,7 @@ export function ServicePage({ service, lang }: { service: ServiceContent; lang: 
           })}
         </ul>
       </Section>
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={cta.title} body={cta.body} primary={{ label: cta.hero, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }
@@ -300,6 +324,7 @@ export function OfferPage({ offer, lang }: { offer: OfferContent; lang: Locale }
   const parent = getService(offer.service);
   const p = parent ? svc(parent, lang) : null;
   const x = off(offer, lang);
+  const cta = serviceCta(offer.service, lang);
   const siblings = offersOf(offer.service).filter((o) => o.slug !== offer.slug);
   return (
     <Page lang={lang}>
@@ -342,7 +367,7 @@ export function OfferPage({ offer, lang }: { offer: OfferContent; lang: Locale }
           </ul>
         </Section>
       ) : null}
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} title={cta.title} body={cta.body} primary={{ label: cta.hero, href: localePath(lang, "/contact/") }} />
     </Page>
   );
 }

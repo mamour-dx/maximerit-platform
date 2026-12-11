@@ -96,7 +96,7 @@ Identité + profil + relations. Champs (cahier §14, §19) :
 ## 5. Contenu & acquisition
 - Page : `slug, title【i18n】, body【i18n】, seo(meta), status(draft|published), locale`.
 - Article (blog) : `slug, title【i18n】, body【i18n】, category, author, publishedAt, seo`, relations de maillage interne (→ fiche métier, → secteur).
-- Resource : guides, études, baromètres, **outils gratuits** (Team Planner, Salary Benchmark, Cost of Vacancy, Cost of Recruitment) — `type, slug, title, gated(bool), leadForm?`.
+- Resource : guides, études, baromètres, **outils gratuits** (Salary Benchmark) — `type, slug, title, gated(bool), leadForm?`.
 - LandingPage : indépendante des pages institutionnelles ; structure Promesse→Problème→Profils→Méthode→Preuves→CTA→Formulaire ; `slug(/lp/…), blocks[], form(→Lead), tracking`.
 - CTA : `label, href, event(enum trackingEvents)` réutilisable.
 
